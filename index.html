@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <h1>🛡️ CYBER SUITE</h1>
+        <p class="tag">Advanced Threat Detection System</p>
+
+        <div class="info-box">
+            <h3>🔐 System Status</h3>
+            <ul>
+                <li>✔ AI Model Active</li>
+                <li>✔ Threat Scanner Running</li>
+                <li>✔ Real-Time Analysis Enabled</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>⚡ Features</h3>
+            <ul>
+                <li>• Phishing Detection</li>
+                <li>• URL Analysis</li>
+                <li>• Keyword Monitoring</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <h2>📨 Analyze Email</h2>
+
+        <form method="POST">
+            <textarea name="email" placeholder="Paste suspicious email here..." required></textarea>
+            <br>
+            <button type="submit">🔍 Analyze Threat</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h3>{{ result }}</h3>
+            <p>Confidence: {{ confidence }}%</p>
+        </div>
+        {% endif %}
+
+        {% if highlighted_text %}
+        <div class="analysis-box">
+            <h4>🔍 Threat Analysis</h4>
+            <p>{{ highlighted_text | safe }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
